@@ -40,14 +40,36 @@ connectDB();
 // }));
 // app.use(cors());
 
+const allowedExactOrigins = new Set([
+  "https://jeevanvriksha.vercel.app"
+]);
+
+const localhostRegex = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "https://jeevanvriksha.vercel.app"
-  ],
+  origin(origin, callback) {
+    // Allow non-browser requests (like curl, Postman, or server-to-server) with no Origin header
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    if (allowedExactOrigins.has(origin) || localhostRegex.test(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`Not allowed by CORS: ${origin}`));
+  },
   credentials: true
 }));
+
+// app.use(cors({
+//   origin: [
+//     "http://localhost:5173",
+//     "http://localhost:5174",
+//     "https://jeevanvriksha.vercel.app"
+//   ],
+//   credentials: true
+// }));
 
 // Middleware
 app.use(express.json());
