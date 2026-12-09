@@ -43,6 +43,7 @@ connectDB();
 app.use(cors({
   origin: [
     "http://localhost:5173",
+    "http://localhost:5174",
     "https://jeevanvriksha.vercel.app"
   ],
   credentials: true
@@ -52,7 +53,7 @@ app.use(cors({
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("Server is working");
+  res.send("Jeevan Vriksha Server is working");
 });
 
 
